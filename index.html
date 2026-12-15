@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendify Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">A</div>
+      <h1>Attendify <span>Pro</span></h1>
+      <p class="muted">QR Code Attendance System</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email"
+          value="admin@attendify.com" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password"
+          value="Admin@123" required>
+
+        <button class="primary full" type="submit">
+          Login to Dashboard
+        </button>
+      </form>
+
+      <div class="demo-note">
+        Demo login: <b>admin@attendify.com</b><br>
+        Password: <b>Admin@123</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOUT PAGE -->
+  <section id="logoutPage" class="login-screen hidden">
+    <div class="login-card">
+      <div class="brand-mark">✓</div>
+      <h1>You are logged out</h1>
+      <p class="muted">Your Attendify Pro demo session has ended.</p>
+      <button id="backToLogin" class="primary full">
+        Back to Login
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appPage" class="app-layout hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">A</div>
+        <div>Attendify <span>Pro</span></div>
+      </div>
+
+      <div class="menu-label">MAIN MENU</div>
+
+      <button class="nav-link active" data-view="dashboard">
+        <span>⌂</span> Dashboard
+      </button>
+
+      <button class="nav-link" data-view="students">
+        <span>♟</span> Students
+      </button>
+
+      <button class="nav-link" data-view="scanner">
+        <span>▦</span> QR Scanner
+      </button>
+
+      <button class="nav-link" data-view="attendance">
+        <span>▥</span> Attendance
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div>
+            <b>Administrator</b>
+            <small>System Admin</small>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">⇥ Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle">☰</button>
+        <div class="topbar-right">
+          <span class="topbar-dot"></span>
+          <span>System Online</span>
+          <div class="avatar purple">A</div>
+          <b>Welcome, Admin</b>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardView" class="view">
+        <div class="page-heading">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Manage your student attendance system.</p>
+          </div>
+          <div class="date-chip" id="todayLabel">Today</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card blue">
+            <div class="stat-icon">♟</div>
+            <div>
+              <span>Total Students</span>
+              <h2 id="totalStudents">0</h2>
+              <small>Registered students</small>
+            </div>
+          </article>
+
+          <article class="stat-card green">
+            <div class="stat-icon">✓</div>
+            <div>
+              <span>Present Today</span>
+              <h2 id="presentToday">0</h2>
+              <small>Students present</small>
+            </div>
+          </article>
+
+          <article class="stat-card red">
+            <div class="stat-icon">×</div>
+            <div>
+              <span>Absent Today</span>
+              <h2 id="absentToday">0</h2>
+              <small>Students absent</small>
+            </div>
+          </article>
+
+          <article class="stat-card violet">
+            <div class="stat-icon">◔</div>
+            <div>
+              <span>Attendance Rate</span>
+              <h2 id="attendanceRate">0%</h2>
+              <small>Today's attendance</small>
+            </div>
+          </article>
+        </div>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Quick Actions</h2>
+              <p>Get started with these actions</p>
+            </div>
+            <div class="qr-decoration">▦</div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-action purple-action" data-view="students">
+              <strong>＋ Add Student</strong>
+              <small>Register new student</small>
+            </button>
+
+            <button class="quick-action blue-action" data-view="scanner">
+              <strong>▦ Open QR Scanner</strong>
+              <small>Scan student QR code</small>
+            </button>
+
+            <button class="quick-action green-action" data-view="attendance">
+              <strong>▥ View Attendance</strong>
+              <small>Check attendance records</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent Attendance</h2>
+              <p>Latest attendance records</p>
+            </div>
+            <button class="text-button" data-view="attendance">
+              View All →
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="studentsView" class="view hidden">
+        <div class="page-heading">
+          <div>
+            <h1>Students</h1>
+            <p>Register and manage student records.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="studentFormTitle">Register New Student</h2>
+              <p>Enter the student's information below.</p>
+            </div>
+          </div>
+
+          <form id="studentForm" class="student-form">
+            <input id="editStudentId" type="hidden">
+
+            <div class="form-grid">
+              <div>
+                <label for="studentName">Student Name</label>
+                <input id="studentName" placeholder="e.g. Aman Sharma" required>
+              </div>
+
+              <div>
+                <label for="studentClass">Class / Course</label>
+                <input id="studentClass" placeholder="e.g. B.Tech AIML" required>
+              </div>
+
+              <div>
+                <label for="studentEmail">Email Address</label>
+                <input id="studentEmail" type="email"
+                  placeholder="student@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary" type="submit">Save Student</button>
+              <button class="secondary hidden" id="cancelEdit" type="button">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading responsive-heading">
+            <div>
+              <h2>Registered Students</h2>
+              <p id="studentCountLabel">0 students</p>
+            </div>
+
+            <div class="table-tools">
+              <input id="studentSearch" class="search-input"
+                placeholder="Search students...">
+              <button id="exportStudents" class="secondary">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Email</th>
+                  <th>QR Code</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- QR SCANNER -->
+      <section id="scannerView" class="view hidden">
+        <div class="page-heading">
+          <div>
+            <h1>QR Scanner</h1>
+            <p>Scan a student's QR code to mark attendance.</p>
+          </div>
+        </div>
+
+        <section class="panel scanner-panel">
+          <h2>Camera Scanner</h2>
+          <p class="muted">
+            Allow camera access when your browser asks.
+            Camera scanning typically requires HTTPS or localhost.
+          </p>
+
+          <div id="reader"></div>
+
+          <div class="form-actions centered">
+            <button id="startScanner" class="primary">Start Scanner</button>
+            <button id="stopScanner" class="secondary">Stop Scanner</button>
+          </div>
+
+          <div id="scannerMessage" class="message"></div>
+
+          <div class="manual-entry">
+            <h3>Manual Attendance</h3>
+            <p class="muted">Or enter the student's ID directly.</p>
+
+            <div class="inline-form">
+              <input id="manualStudentId" placeholder="Student ID (e.g. STU-...)">
+              <button id="manualMark" class="primary">Mark Present</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ATTENDANCE HISTORY -->
+      <section id="attendanceView" class="view hidden">
+        <div class="page-heading">
+          <div>
+            <h1>Attendance History</h1>
+            <p>Review, search, and export attendance records.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading responsive-heading">
+            <div>
+              <h2>Attendance Records</h2>
+              <p id="attendanceCountLabel">0 records</p>
+            </div>
+
+            <div class="table-tools">
+              <input id="attendanceSearch" class="search-input"
+                placeholder="Search name or ID">
+              <input id="attendanceDate" type="date">
+              <button id="exportAttendance" class="secondary">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- QR CODE POPUP -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeQr" class="modal-close">×</button>
+      <h2>Student QR Code</h2>
+      <p id="qrStudentName" class="muted"></p>
+      <div id="qrCode"></div>
+      <p id="qrStudentId" class="qr-id"></p>
+      <button id="printQr" class="primary">Print QR Code</button>
+    </div>
+  </div>
+
+  <!-- External QR libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- Your JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
